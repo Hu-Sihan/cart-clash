@@ -1,0 +1,46 @@
+{
+  "$schema": "https://11i.xyz/schemas/iuiu-manifest.v1.json",
+  "name": "Cart Clash",
+  "shortName": "Cart Clash",
+  "tagline": "Three groceries. Four carts. One checkout.",
+  "description": "A 60-second supermarket showdown. Grab milk, bread and a strawberry, race to the checkout, and ram other carts to steal their groceries. Chain speedy checkouts and cash in during double-point sales! Play instantly with friends or bots.",
+  "genre": "arcade",
+  "controls": "Move with WASD, arrow keys or drag. Space or DASH to steal. Take all 3 items to the top checkout.",
+  "tags": [
+    "iuiu-jam",
+    "arcade",
+    "multiplayer",
+    "party",
+    "pixel-art"
+  ],
+  "orientation": "any",
+  "ageRating": "everyone",
+  "themeColor": "#241d40",
+  "splashBgColor": "#241d40",
+  "assets": {
+    "icon": "assets/icon.png",
+    "cover": "assets/en-landscape.png",
+    "localizedScreenshots": {
+      "zh": {
+        "landscape": "assets/zh-landscape.png",
+        "portrait": "assets/zh-portrait.png"
+      },
+      "en": {
+        "landscape": "assets/en-landscape.png",
+        "portrait": "assets/en-portrait.png"
+      }
+    }
+  },
+  "build": {
+    "dir": "./dist",
+    "entryFile": "index.html",
+    "uiMode": "custom",
+    "autoInjectSdk": true,
+    "detectedEngine": "canvas-2d"
+  },
+  "distribute": {
+    "channels": "all_enabled",
+    "runPreflight": true,
+    "autoDistribute": true
+  }
+}

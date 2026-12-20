@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#201834"><title>Cart Clash</title>
+<link rel="manifest" href="https://11i.xyz/api/pwa/proj_60e9bba6acb27223/manifest.webmanifest">
+<style>
+*{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{color-scheme:dark;--ink:#19132e;--paper:#fff5dc;--yellow:#ffdb53;--green:#50e5b1;--berry:#ff5471}
+body{margin:0;height:100dvh;background-color:#241d40;background-image:radial-gradient(#43355c 1.4px,transparent 1.5px);background-size:18px 18px;font:bold 16px 'Trebuchet MS','Microsoft YaHei',sans-serif;color:var(--paper);display:grid;place-items:center;overflow:hidden}
+button{font:inherit;font-weight:900;color:inherit;cursor:pointer;background:#493963;border:3px solid var(--ink);border-radius:9px;box-shadow:inset 0 3px #ffffff32,inset 0 -4px #0002,0 3px var(--ink);height:43px;padding:0 13px 2px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:hover{filter:brightness(1.14)}button:active{transform:translateY(3px);box-shadow:none}
+canvas{image-rendering:pixelated;display:block}
+main{width:min(96vw,1130px,calc((100dvh - 252px)*1.6));position:relative}
+header,header div,footer,.hud,.list,.points,.time,.group,.help,.people{display:flex;align-items:center}
+header,footer,.hud,.people{justify-content:space-between}
+header{margin-bottom:14px;gap:8px}header div{gap:8px}
+#logo{width:min(32vw,310px);filter:drop-shadow(0 4px var(--ink));transform:skew(-8deg)}
+#mascot{width:51px}
+.yellow{color:var(--ink);background:var(--yellow)}
+#invite svg{width:21px;fill:currentColor}
+#sound.off canvas{opacity:.35}
+.cabinet{border:4px solid var(--ink);background:#41345a;border-radius:14px;box-shadow:0 6px var(--ink),inset 0 4px #67517e;padding:0 8px 7px}
+.hud{height:69px;padding:0 13px;position:relative;gap:10px}
+.list,.points,.time{gap:10px}
+.list b,.points b,small{color:#dfcfea;font-size:12px;letter-spacing:1.3px;font-weight:900}
+.list span{background:#261d40;border-radius:8px;padding:4px;box-shadow:0 2px #67517e,inset 0 2px #19132e;position:relative}
+.list canvas{width:32px}
+.list .got{background:#48dea5}
+.got:after{content:'✓';position:absolute;bottom:-4px;right:-4px;color:#17162a;background:white;border-radius:50%;font-size:12px;padding:0 3px}
+.time{position:absolute;left:50%;transform:translateX(-50%);font:900 28px monospace;color:var(--paper);letter-spacing:1px}
+.time svg{width:25px;fill:var(--yellow)}.points strong{font:900 28px monospace;color:var(--yellow)}
+#arena{position:relative;border:3px solid var(--ink);border-radius:6px;overflow:hidden}
+#board{width:100%;aspect-ratio:8/5}
+#hint{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;color:white;padding:9px 16px;border:3px solid var(--ink);box-shadow:0 3px var(--ink);background:#55427a;border-radius:8px;pointer-events:none;font-size:clamp(11px,1.45vw,17px)}
+#hint b{color:var(--yellow)}
+.people{gap:8px;padding:10px 5px 3px}
+.people span{display:flex;align-items:center;gap:6px;font-size:14px}
+.people em{width:11px;height:11px;display:inline-block;background:var(--c);box-shadow:0 2px #171328}
+.people b{color:var(--c);font:900 16px monospace}
+footer{margin:15px 4px 0;color:#e1d5f3;font-size:13px;gap:8px}
+.help{gap:6px}
+kbd{border:1px solid #9584b2;padding:3px 7px;border-radius:4px;box-shadow:0 2px #9381b3;font:bold 13px monospace;background:#473960;color:white}
+#status{color:var(--green);font:900 13px monospace;letter-spacing:.5px}
+#rule{text-align:center;color:#e1d5f3}
+dialog{margin:auto;width:min(360px,90vw);max-height:96dvh;overflow:auto;touch-action:pan-y;background:#fff2d1;color:var(--ink);border:5px solid var(--ink);border-radius:13px;padding:23px;box-shadow:0 6px var(--ink);text-align:center}
+dialog::backdrop{background:#160d29ab}
+dialog h2{margin:0 0 12px;font:bold 26px monospace;text-transform:uppercase}
+dialog button{margin:12px 5px 0}
+dialog p{margin:6px 0}
+.line{display:flex;justify-content:space-between;border-bottom:2px dashed #cca280;gap:10px;padding:6px 0}
+.line span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#link{width:100%;padding:10px;user-select:text;touch-action:auto;background:white;color:var(--ink)}
+#notice{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--yellow);padding:7px 15px;border-radius:6px;text-align:center;z-index:3}
+#touch{display:none}#pad{position:relative;border:3px solid #a48ccd;background:#17122ea8;border-radius:50%;width:120px;height:120px;display:grid;place-items:center;box-shadow:0 4px var(--ink)}
+#pad i{display:block;width:55px;height:55px;border-radius:50%;background:#8568af;border:3px solid #362652;box-shadow:inset 0 4px #ac91d4,0 4px #0e0927}
+#dash{border-radius:50%;width:94px;height:94px;background:var(--berry);font:900 18px monospace}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:740px){
+ .help{display:none}#touch{display:flex;align-items:center;justify-content:space-between;margin:22px 9vw 0}
+ footer{flex-wrap:wrap;justify-content:center}#rule{width:100%}
+}
+@media(max-width:740px) and (orientation:portrait){
+ main{width:98vw}header{padding:0 3px;margin-bottom:18px}#mascot{display:none}#logo{width:37vw}
+ header div{gap:3px}button{padding:0 9px;height:37px;font-size:13px;gap:4px}header canvas:not(#logo){max-width:19px}
+ .cabinet{padding:0 2px 5px}#arena{border-width:2px}.hud{height:55px;padding:0 5px}
+ .list,.points,.time{gap:4px}.list b,.points b{display:none}.time,.points strong{font-size:20px}.time svg{width:18px}
+ .list canvas{width:22px}.list span{padding:2px}.people{gap:2px}.people span,.people b{font-size:11px;gap:3px}.people em{width:7px;height:7px}
+ #hint{padding:5px 8px}#notice{font-size:11px;white-space:nowrap}footer{font-size:13px;line-height:1.5}
+}
+@media(min-height:601px) and (max-height:790px) and (orientation:landscape){
+ main{width:min(96vw,calc((100dvh - 192px)*1.6))}
+ header{margin-bottom:8px}#mascot{width:38px}#logo{width:235px}header button{height:36px;font-size:14px}
+ .hud{height:48px}.list canvas{width:24px}.time,.points strong{font-size:23px}
+ .people{padding:6px 4px 0}footer{font-size:12px;margin-top:12px}.help{gap:4px}kbd{font-size:11px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ main{width:min(96vw,calc((100dvh - 124px)*1.6))}
+ header{margin-bottom:3px}header button{height:29px;font-size:11px;padding:0 8px}header button canvas{max-width:15px}
+ #logo{width:160px}#mascot,footer,.list b,.points b{display:none}.hud{height:32px}.list span{padding:0}.list canvas{width:21px}
+ .time,.points strong{font-size:18px}.time svg{width:16px}
+ .people{padding:3px}.people span,.people b{font-size:11px}
+ #touch{position:fixed;bottom:6%;left:1%;right:1%;margin:0;pointer-events:none}
+ #pad,#dash{pointer-events:auto;opacity:.8;width:78px;height:78px;font-size:14px}#pad i{width:35px;height:35px}
+ #hint{font-size:11px;padding:4px}#invite svg{width:14px}
+}
+@media(pointer:coarse) and (min-width:741px) and (min-height:601px){
+ main{width:min(96vw,calc((100dvh - 355px)*1.6))}#touch{margin:10px 10vw 0}#pad,#dash{height:88px;width:88px}
+}
+</style></head>
+<body><main>
+<header><div><canvas id="mascot" width="30" height="32"></canvas><canvas id="logo" width="167" height="21" aria-label="Cart Clash"></canvas></div>
+<div><button id="sound" aria-label="Sound"><canvas width="16" height="16" style="width:22px"></canvas></button>
+<button id="top" aria-label="Leaderboard"><canvas width="16" height="16" style="width:23px"></canvas></button>
+<button class="yellow" id="invite"><svg viewBox="0 0 20 20"><path d="M4 2h6v2h2v5h-2v2H4V9H2V4h2zm-2 11h10v2h2v4H0v-4h2zm13-8h2v3h3v2h-3v3h-2v-3h-3V8h3z"/></svg><span>INVITE</span></button></div></header>
+<div class="cabinet"><div class="hud">
+<div class="list"><b id="order">LIST</b><span><canvas width="15" height="15"></canvas></span><span><canvas width="15" height="15"></canvas></span><span><canvas width="15" height="15"></canvas></span></div>
+<div class="time"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7 0h6v2H7zM4 4h12v2h2v11h-2v2H4v-2H2V6h2zm1 2v10h10V6zm4 1h2v4h3v2H9z"/></svg><span id="timer">1:00</span></div>
+<div class="points"><b id="scoreLabel">SCORE</b><strong id="score">0000</strong></div></div>
+<div id="arena"><canvas width="480" height="300" id="board"></canvas>
+<div id="hint"></div><div hidden id="notice"></div></div><div class="people"></div></div>
+<footer><div class="help"><kbd>WASD</kbd><span id="move">Move</span> &nbsp; <kbd>SPACE</kbd><span id="ram">Dash</span></div><span id="rule"></span><span id="status"></span></footer>
+<div id="touch"><div id="pad"><i></i></div><button id="dash">DASH</button></div></main>
+<dialog id="panel"><h2></h2><div id="content"></div><button id="close" class="yellow">OK</button></dialog>
+<script type="module">/* APP */</script></body></html>
